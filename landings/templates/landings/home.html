@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    {# Hero Section #}
+    <section class="hero min-h-[70vh] bg-neutral/20 mb-16 rounded-box shadow-lg">
+        <div class="hero-content text-center">
+            <div class="max-w-4xl">
+                <h1 class="text-5xl lg:text-7xl font-bold text-primary mb-4 animate-fade-in-up">
+                    Mercadoli: Your Global Marketplace
+                </h1>
+                <p class="py-6 text-lg lg:text-xl text-base-content/80 animate-fade-in-up delay-200">
+                    Discover unique products, connect with vendors worldwide, and explore a curated collection
+                    of quality goods. Shop smart, live better.
+                </p>
+                <a href="{% url 'catalog:product_list' %}" class="btn btn-primary btn-lg mt-8 shadow-xl animate-fade-in-up delay-400">
+                    Explore Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {# Featured Categories Section #}
+    <section class="py-12 lg:py-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-center mb-10 text-base-content">
+            Shop by Category
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {# Category Card 1 #}
+            <div class="card bg-base-100 shadow-xl image-full hover:shadow-2xl transition-shadow duration-300">
+                <figure><img src="{% static 'images/category_electronics.png' %}" alt="Electronics" class="object-cover w-full h-full"/></figure>
+                <div class="card-body justify-end">
+                    <h3 class="card-title text-3xl text-white">Electronics</h3>
+                    <p class="text-white/80">Gadgets, devices, and more.</p>
+                    <div class="card-actions justify-end">
+                        <a href="{% url 'catalog:product_by_category' category_slug='electronics' %}" class="btn btn-primary btn-sm">View Category</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Category Card 2 #}
+            <div class="card bg-base-100 shadow-xl image-full hover:shadow-2xl transition-shadow duration-300">
+                <figure><img src="{% static 'images/category_fashion.png' %}" alt="Fashion" class="object-cover w-full h-full"/></figure>
+                <div class="card-body justify-end">
+                    <h3 class="card-title text-3xl text-white">Fashion</h3>
+                    <p class="text-white/80">Style for every occasion.</p>
+                    <div class="card-actions justify-end">
+                        <a href="{% url 'catalog:product_by_category' category_slug='fashion' %}" class="btn btn-primary btn-sm">View Category</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Category Card 3 #}
+            <div class="card bg-base-100 shadow-xl image-full hover:shadow-2xl transition-shadow duration-300">
+                <figure><img src="{% static 'images/category_home.png' %}" alt="Home Goods" class="object-cover w-full h-full"/></figure>
+                <div class="card-body justify-end">
+                    <h3 class="card-title text-3xl text-white">Home Goods</h3>
+                    <p class="text-white/80">Enhance your living space.</p>
+                    <div class="card-actions justify-end">
+                        <a href="{% url 'catalog:product_by_category' category_slug='home-goods' %}" class="btn btn-primary btn-sm">View Category</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Category Card 4 #}
+            <div class="card bg-base-100 shadow-xl image-full hover:shadow-2xl transition-shadow duration-300">
+                <figure><img src="{% static 'images/category_crafts.png' %}" alt="Art & Crafts" class="object-cover w-full h-full"/></figure>
+                <div class="card-body justify-end">
+                    <h3 class="card-title text-3xl text-white">Art & Crafts</h3>
+                    <p class="text-white/80">Handmade beauty.</p>
+                    <div class="card-actions justify-end">
+                        <a href="{% url 'catalog:product_by_category' category_slug='art-crafts' %}" class="btn btn-primary btn-sm">View Category</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Latest Products Section #}
+    <section class="py-12 lg:py-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-center mb-10 text-base-content">
+            Just Arrived
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {# Product Card 1 #}
+            <div class="card compact bg-base-100 shadow-md hover:shadow-xl transition-shadow duration-300">
+                <figure><img src="https://placehold.co/600x400?text=SmartWatch" alt="Smartwatch" class="object-cover w-full h-48"/></figure>
+                <div class="card-body">
+                    <h3 class="card-title text-base-content text-lg">
+                        Smartwatch Pro
+                        <div class="badge badge-accent">NEW</div>
+                    </h3>
+                    <p class="text-secondary text-sm">$199.99</p>
+                    <div class="card-actions justify-end mt-2">
+                        <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        <a href="#" class="btn btn-ghost btn-sm">Details</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Product Card 2 #}
+            <div class="card compact bg-base-100 shadow-md hover:shadow-xl transition-shadow duration-300">
+                <figure><img src="https://placehold.co/600x400?text=Organic+Coffee" alt="Organic Coffee" class="object-cover w-full h-48"/></figure>
+                <div class="card-body">
+                    <h3 class="card-title text-base-content text-lg">
+                        Organic Coffee Beans
+                        <div class="badge badge-accent">SALE</div>
+                    </h3>
+                    <p class="text-secondary text-sm">$15.00</p>
+                    <div class="card-actions justify-end mt-2">
+                        <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        <a href="#" class="btn btn-ghost btn-sm">Details</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Product Card 3 #}
+            <div class="card compact bg-base-100 shadow-md hover:shadow-xl transition-shadow duration-300">
+                <figure><img src="https://placehold.co/600x400?text=Designer+Bag" alt="Designer Bag" class="object-cover w-full h-48"/></figure>
+                <div class="card-body">
+                    <h3 class="card-title text-base-content text-lg">
+                        Luxury Handbag
+                        <div class="badge badge-info">Limited</div>
+                    </h3>
+                    <p class="text-secondary text-sm">$450.00</p>
+                    <div class="card-actions justify-end mt-2">
+                        <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        <a href="#" class="btn btn-ghost btn-sm">Details</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Product Card 4 #}
+            <div class="card compact bg-base-100 shadow-md hover:shadow-xl transition-shadow duration-300">
+                <figure><img src="https://placehold.co/600x400?text=Gaming+Headset" alt="Gaming Headset" class="object-cover w-full h-48"/></figure>
+                <div class="card-body">
+                    <h3 class="card-title text-base-content text-lg">
+                        Gaming Headset X1
+                    </h3>
+                    <p class="text-secondary text-sm">$79.99</p>
+                    <div class="card-actions justify-end mt-2">
+                        <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        <a href="#" class="btn btn-ghost btn-sm">Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <a href="{% url 'catalog:product_list' %}" class="btn btn-secondary btn-outline btn-wide">View All Products</a>
+        </div>
+    </section>
+
+    {# Call to Action / Newsletter Signup #}
+    <section class="py-12 lg:py-16 bg-primary/10 rounded-box text-center mb-16 shadow-lg">
+        <h2 class="text-3xl lg:text-4xl font-bold text-base-content mb-4">Stay Connected</h2>
+        <p class="text-lg text-base-content/80 max-w-2xl mx-auto mb-8">
+            Join our newsletter for exclusive deals, new arrivals, and updates from our global community.
+        </p>
+        <div class="form-control max-w-md mx-auto">
+            <div class="input-group">
+                <input type="email" placeholder="your_email@example.com" class="input input-bordered w-full" />
+                <button class="btn btn-primary">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    {# Some simple animations (requires no external JS library for these basic ones) #}
+    <style>
+        @keyframes fadeInMoveUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInMoveUp 0.6s ease-out forwards;
+            opacity: 0; /* Start hidden */
+        }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+    </style>
+{% endblock content %}
